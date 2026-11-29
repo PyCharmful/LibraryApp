@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report ScriptLanguage="CSharp" ReportInfo.CreatorVersion="2027.1.0">
+  <Dictionary>
+    <BusinessObjectDataSource Name="Books" ReferenceName="Books" DataType="System.Int32" Enabled="true">
+      <Column Name="Id" DataType="System.Int32" />
+      <Column Name="InvNumber" DataType="System.Int32" />
+      <Column Name="BookName" DataType="System.String" />
+      <Column Name="BookAuthor" DataType="System.String" />
+      <Column Name="BookPublisher" DataType="System.String" />
+      <Column Name="PublicationYear" DataType="System.String" />
+      <Column Name="Genre" DataType="System.String" />
+    </BusinessObjectDataSource>
+    <Parameter Name="ReportTitle" DataType="System.String" AsString="" />
+  </Dictionary>
+  <ReportPage Name="Page1" PaperWidth="210" PaperHeight="297" LeftMargin="10" RightMargin="10" TopMargin="10" BottomMargin="10">
+    <ReportTitleBand Name="ReportTitle1" Width="718.2" Height="37.8">
+      <TextObject Name="Title" Left="0" Top="9.45" Width="718.2" Height="18.9" Text="[ReportTitle]" HorzAlign="Center" Font="Arial, 14pt, style=Bold" />
+    </ReportTitleBand>
+    <PageHeaderBand Name="PageHeader1" Top="41.8" Width="718.2" Height="37.8">
+      <TextObject Name="HeaderId" Left="0" Top="9.45" Width="45" Height="28.35" Border.Lines="All" Text="ID" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold" />
+      <TextObject Name="HeaderInv" Left="45" Top="9.45" Width="70" Height="28.35" Border.Lines="All" Text="Инв. номер" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold" />
+      <TextObject Name="HeaderName" Left="115" Top="9.45" Width="170" Height="28.35" Border.Lines="All" Text="Название" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold" />
+      <TextObject Name="HeaderAuthor" Left="285" Top="9.45" Width="145" Height="28.35" Border.Lines="All" Text="Автор" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold" />
+      <TextObject Name="HeaderPublisher" Left="430" Top="9.45" Width="120" Height="28.35" Border.Lines="All" Text="Издательство" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold" />
+      <TextObject Name="HeaderYear" Left="550" Top="9.45" Width="70" Height="28.35" Border.Lines="All" Text="Год" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold" />
+      <TextObject Name="HeaderGenre" Left="620" Top="9.45" Width="98.2" Height="28.35" Border.Lines="All" Text="Жанр" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold" />
+    </PageHeaderBand>
+    <DataBand Name="Data1" Top="83.6" Width="718.2" Height="28.35" DataSource="Books" CanGrow="true">
+      <TextObject Name="CellId" Left="0" Top="0" Width="45" Height="28.35" Border.Lines="All" Text="[Books.Id]" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt" />
+      <TextObject Name="CellInv" Left="45" Top="0" Width="70" Height="28.35" Border.Lines="All" Text="[Books.InvNumber]" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt" />
+      <TextObject Name="CellName" Left="115" Top="0" Width="170" Height="28.35" Border.Lines="All" Text="[Books.BookName]" VertAlign="Center" Font="Arial, 8pt" />
+      <TextObject Name="CellAuthor" Left="285" Top="0" Width="145" Height="28.35" Border.Lines="All" Text="[Books.BookAuthor]" VertAlign="Center" Font="Arial, 8pt" />
+      <TextObject Name="CellPublisher" Left="430" Top="0" Width="120" Height="28.35" Border.Lines="All" Text="[Books.BookPublisher]" VertAlign="Center" Font="Arial, 8pt" />
+      <TextObject Name="CellYear" Left="550" Top="0" Width="70" Height="28.35" Border.Lines="All" Text="[Books.PublicationYear]" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt" />
+      <TextObject Name="CellGenre" Left="620" Top="0" Width="98.2" Height="28.35" Border.Lines="All" Text="[Books.Genre]" VertAlign="Center" Font="Arial, 8pt" />
+    </DataBand>
+    <PageFooterBand Name="PageFooter1" Top="116" Width="718.2" Height="28.35">
+      <TextObject Name="FooterDate" Left="0" Top="4.72" Width="250" Height="18.9" Text="Сформировано: [Date]" Font="Arial, 8pt" />
+      <TextObject Name="FooterPage" Left="500" Top="4.72" Width="218.2" Height="18.9" Text="Страница [Page#] из [TotalPages#]" HorzAlign="Right" Font="Arial, 8pt" />
+    </PageFooterBand>
+  </ReportPage>
+</Report>

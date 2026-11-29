@@ -1,0 +1,139 @@
+using FastReport;
+using FastReport.Export.PdfSimple;
+using LibraryWinFormsApp.Data;
+using Microsoft.EntityFrameworkCore;
+using System.Diagnostics;
+
+namespace LibraryWinFormsApp;
+
+public partial class FormReport : Form
+{
+    private readonly LibraryContext _context;
+
+    public FormReport(LibraryContext context)
+    {
+        InitializeComponent();
+        _context = context;
+    }
+
+    private void buttonCreateReport_Click(object sender, EventArgs e)
+    {
+        if (comboBoxReport.SelectedIndex < 0)
+        {
+            MessageBox.Show("Выберите вид отчёта.", "FastReport", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+
+        try
+        {
+            using var report = new Report();
+            var reportsDirectory = Path.Combine(AppContext.BaseDirectory, "Reports");
+            var pdfDirectory = Path.Combine(AppContext.BaseDirectory, "pdf");
+            Directory.CreateDirectory(pdfDirectory);
+
+            var templateName = comboBoxReport.SelectedIndex == 0
+                ? "Books.frx"
+                : "BookExchange.frx";
+            var templatePath = Path.Combine(reportsDirectory, templateName);
+
+            if (!File.Exists(templatePath))
+            {
+                throw new FileNotFoundException("Не найден шаблон FastReport.", templatePath);
+            }
+
+            report.Load(templatePath);
+
+            if (comboBoxReport.SelectedIndex == 0)
+            {
+                var books = _context.Books
+                    .AsNoTracking()
+                    .OrderBy(x => x.InvNumber)
+                    .Select(x => new BookReportRow
+                    {
+                        Id = x.Id,
+                        InvNumber = x.InvNumber,
+                        BookName = x.BookName,
+                        BookAuthor = x.BookAuthor,
+                        BookPublisher = x.BookPublisher,
+                        PublicationYear = x.PublicationYear,
+                        Genre = x.Genre
+                    })
+                    .ToList();
+
+                report.RegisterData(books, "Books");
+                report.SetParameterValue("ReportTitle", "Список книг");
+            }
+            else
+            {
+                var exchanges = _context.BookExchange
+                    .AsNoTracking()
+                    .Include(x => x.Book)
+                    .Include(x => x.Stuff)
+                    .Include(x => x.Customer)
+                    .OrderByDescending(x => x.DateOperation)
+                    .ThenBy(x => x.Id)
+                    .Select(x => new BookExchangeReportRow
+                    {
+                        Id = x.Id,
+                        OperationName = x.OperationName,
+                        BookInvNumber = x.Book.InvNumber,
+                        BookName = x.Book.BookName,
+                        CustomerName = x.Customer.SecondName + " " + x.Customer.FirstName,
+                        StuffName = x.Stuff.SecondName + " " + x.Stuff.FirstName,
+                        DateOperation = x.DateOperation.ToString("dd.MM.yyyy")
+                    })
+                    .ToList();
+
+                report.RegisterData(exchanges, "BookExchange");
+                report.SetParameterValue("ReportTitle", "Операции книгообмена");
+            }
+
+            report.Prepare();
+
+            var timestamp = DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss-fff");
+            var preparedPath = Path.Combine(pdfDirectory, $"{timestamp}_{templateName[..^4]}.fpx");
+            var pdfPath = Path.Combine(pdfDirectory, $"{timestamp}_{templateName[..^4]}.pdf");
+            report.SavePrepared(preparedPath);
+
+            using var pdfExport = new PDFSimpleExport();
+            pdfExport.Export(report, pdfPath);
+
+            labelStatus.Text = $"Отчёт сохранён: {Path.GetFileName(pdfPath)}";
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = pdfPath,
+                UseShellExecute = true
+            });
+        }
+        catch (Exception exception)
+        {
+            MessageBox.Show(
+                $"Не удалось сформировать отчёт:\n{exception.Message}",
+                "FastReport",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
+        }
+    }
+
+    private sealed class BookReportRow
+    {
+        public int Id { get; init; }
+        public int InvNumber { get; init; }
+        public string BookName { get; init; } = string.Empty;
+        public string BookAuthor { get; init; } = string.Empty;
+        public string BookPublisher { get; init; } = string.Empty;
+        public string PublicationYear { get; init; } = string.Empty;
+        public string Genre { get; init; } = string.Empty;
+    }
+
+    private sealed class BookExchangeReportRow
+    {
+        public int Id { get; init; }
+        public string OperationName { get; init; } = string.Empty;
+        public int BookInvNumber { get; init; }
+        public string BookName { get; init; } = string.Empty;
+        public string CustomerName { get; init; } = string.Empty;
+        public string StuffName { get; init; } = string.Empty;
+        public string DateOperation { get; init; } = string.Empty;
+    }
+}

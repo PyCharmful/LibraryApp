@@ -35,6 +35,7 @@
             файлToolStripMenuItem = new ToolStripMenuItem();
             выходToolStripMenuItem = new ToolStripMenuItem();
             видToolStripMenuItem = new ToolStripMenuItem();
+            отчетыToolStripMenuItem = new ToolStripMenuItem();
             справкаToolStripMenuItem = new ToolStripMenuItem();
             оПрограммеToolStripMenuItem = new ToolStripMenuItem();
             tabControlLibrary = new TabControl();
@@ -168,9 +169,9 @@
             ((System.ComponentModel.ISupportInitialize)dataGridOperations).BeginInit();
             ((System.ComponentModel.ISupportInitialize)bookExchangeBindingSource).BeginInit();
             SuspendLayout();
-            // 
+            //
             // buttonAddBook
-            // 
+            //
             buttonAddBook.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             buttonAddBook.Font = new Font("Segoe UI", 10F);
             buttonAddBook.Location = new Point(8, 461);
@@ -180,9 +181,9 @@
             buttonAddBook.Text = "Добавить";
             buttonAddBook.UseVisualStyleBackColor = true;
             buttonAddBook.Click += buttonAddBook_Click;
-            // 
+            //
             // buttonDeleteBook
-            // 
+            //
             buttonDeleteBook.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             buttonDeleteBook.Font = new Font("Segoe UI", 10F);
             buttonDeleteBook.Location = new Point(123, 461);
@@ -192,9 +193,9 @@
             buttonDeleteBook.Text = "Удалить";
             buttonDeleteBook.UseVisualStyleBackColor = true;
             buttonDeleteBook.Click += buttonDeleteBook_Click;
-            // 
+            //
             // menuStripPanel
-            // 
+            //
             menuStripPanel.Items.AddRange(new ToolStripItem[] { файлToolStripMenuItem, видToolStripMenuItem, справкаToolStripMenuItem });
             menuStripPanel.Location = new Point(0, 0);
             menuStripPanel.Name = "menuStripPanel";
@@ -218,10 +219,18 @@
             // 
             // видToolStripMenuItem
             // 
+            видToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { отчетыToolStripMenuItem });
             видToolStripMenuItem.Name = "видToolStripMenuItem";
             видToolStripMenuItem.Size = new Size(39, 20);
             видToolStripMenuItem.Text = "Вид";
             // 
+            // отчетыToolStripMenuItem
+            //
+            отчетыToolStripMenuItem.Name = "отчетыToolStripMenuItem";
+            отчетыToolStripMenuItem.Size = new Size(180, 22);
+            отчетыToolStripMenuItem.Text = "Отчёты FastReport";
+            отчетыToolStripMenuItem.Click += отчетыToolStripMenuItem_Click;
+            //
             // справкаToolStripMenuItem
             // 
             справкаToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { оПрограммеToolStripMenuItem });
@@ -1348,6 +1357,7 @@
         private MenuStrip menuStripPanel;
         private ToolStripMenuItem файлToolStripMenuItem;
         private ToolStripMenuItem видToolStripMenuItem;
+        private ToolStripMenuItem отчетыToolStripMenuItem;
         private ToolStripMenuItem справкаToolStripMenuItem;
         private TabControl tabControlLibrary;
         private TabPage tabPageBooks;

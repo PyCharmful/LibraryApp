@@ -177,6 +177,12 @@ namespace LibraryWinFormsApp
             formAbout.Owner = this;
             formAbout.ShowDialog();
         }
+
+        private void отчетыToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using var formReport = new FormReport(_context);
+            formReport.ShowDialog(this);
+        }
         // Поиск книги
         private void buttonBookFind_Click(object sender, EventArgs e)
         {
