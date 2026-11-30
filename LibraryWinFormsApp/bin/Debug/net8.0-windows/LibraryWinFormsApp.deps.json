@@ -10,7 +10,7 @@
         "dependencies": {
           "FastReport.OpenSource": "2027.1.0",
           "FastReport.OpenSource.Export.PdfSimple": "2027.1.0",
-          "LiveChartsCore.SkiaSharpView.WinForms": "2.1.0-dev-798",
+          "LiveChartsCore.SkiaSharpView.WinForms": "2.2.0",
           "Microsoft.EntityFrameworkCore": "8.0.32",
           "Microsoft.EntityFrameworkCore.Design": "8.0.32",
           "Microsoft.EntityFrameworkCore.Sqlite": "8.0.32"
@@ -56,20 +56,20 @@
           }
         }
       },
-      "HarfBuzzSharp/8.3.1.2": {
+      "HarfBuzzSharp/8.3.1.3": {
         "dependencies": {
-          "HarfBuzzSharp.NativeAssets.Win32": "8.3.1.2",
-          "HarfBuzzSharp.NativeAssets.macOS": "8.3.1.2"
+          "HarfBuzzSharp.NativeAssets.Win32": "8.3.1.3",
+          "HarfBuzzSharp.NativeAssets.macOS": "8.3.1.3"
         },
         "runtime": {
           "lib/net8.0/HarfBuzzSharp.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "8.3.1.2",
+            "fileVersion": "8.3.1.3",
             "localPath": "HarfBuzzSharp.dll"
           }
         }
       },
-      "HarfBuzzSharp.NativeAssets.macOS/8.3.1.2": {
+      "HarfBuzzSharp.NativeAssets.macOS/8.3.1.3": {
         "runtimeTargets": {
           "runtimes/osx/native/libHarfBuzzSharp.dylib": {
             "rid": "osx",
@@ -79,7 +79,7 @@
           }
         }
       },
-      "HarfBuzzSharp.NativeAssets.Win32/8.3.1.2": {
+      "HarfBuzzSharp.NativeAssets.Win32/8.3.1.3": {
         "runtimeTargets": {
           "runtimes/win-arm64/native/libHarfBuzzSharp.dll": {
             "rid": "win-arm64",
@@ -87,17 +87,35 @@
             "fileVersion": "0.0.0.0",
             "localPath": "runtimes/win-arm64/native/libHarfBuzzSharp.dll"
           },
+          "runtimes/win-arm64/native/libHarfBuzzSharp.pdb": {
+            "rid": "win-arm64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-arm64/native/libHarfBuzzSharp.pdb"
+          },
           "runtimes/win-x64/native/libHarfBuzzSharp.dll": {
             "rid": "win-x64",
             "assetType": "native",
             "fileVersion": "0.0.0.0",
             "localPath": "runtimes/win-x64/native/libHarfBuzzSharp.dll"
           },
+          "runtimes/win-x64/native/libHarfBuzzSharp.pdb": {
+            "rid": "win-x64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-x64/native/libHarfBuzzSharp.pdb"
+          },
           "runtimes/win-x86/native/libHarfBuzzSharp.dll": {
             "rid": "win-x86",
             "assetType": "native",
             "fileVersion": "0.0.0.0",
             "localPath": "runtimes/win-x86/native/libHarfBuzzSharp.dll"
+          },
+          "runtimes/win-x86/native/libHarfBuzzSharp.pdb": {
+            "rid": "win-x86",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-x86/native/libHarfBuzzSharp.pdb"
           }
         }
       },
@@ -110,40 +128,40 @@
           }
         }
       },
-      "LiveChartsCore/2.1.0-dev-798": {
+      "LiveChartsCore/2.2.0": {
         "runtime": {
           "lib/net8.0-windows7.0/LiveChartsCore.dll": {
-            "assemblyVersion": "2.1.0.0",
-            "fileVersion": "2.1.0.0",
+            "assemblyVersion": "2.2.0.0",
+            "fileVersion": "2.2.0.0",
             "localPath": "LiveChartsCore.dll"
           }
         }
       },
-      "LiveChartsCore.SkiaSharpView/2.1.0-dev-798": {
+      "LiveChartsCore.SkiaSharpView/2.2.0": {
         "dependencies": {
-          "LiveChartsCore": "2.1.0-dev-798",
-          "SkiaSharp": "3.119.1",
-          "SkiaSharp.HarfBuzz": "3.119.1"
+          "LiveChartsCore": "2.2.0",
+          "SkiaSharp": "3.119.2",
+          "SkiaSharp.HarfBuzz": "3.119.2"
         },
         "runtime": {
           "lib/net8.0-windows7.0/LiveChartsCore.SkiaSharpView.dll": {
-            "assemblyVersion": "2.1.0.0",
-            "fileVersion": "2.1.0.0",
+            "assemblyVersion": "2.2.0.0",
+            "fileVersion": "2.2.0.0",
             "localPath": "LiveChartsCore.SkiaSharpView.dll"
           }
         }
       },
-      "LiveChartsCore.SkiaSharpView.WinForms/2.1.0-dev-798": {
+      "LiveChartsCore.SkiaSharpView.WinForms/2.2.0": {
         "dependencies": {
-          "LiveChartsCore": "2.1.0-dev-798",
-          "LiveChartsCore.SkiaSharpView": "2.1.0-dev-798",
-          "SkiaSharp.HarfBuzz": "3.119.1",
-          "SkiaSharp.Views.WindowsForms": "3.119.1"
+          "LiveChartsCore": "2.2.0",
+          "LiveChartsCore.SkiaSharpView": "2.2.0",
+          "SkiaSharp.HarfBuzz": "3.119.2",
+          "SkiaSharp.Views.WindowsForms": "3.119.2"
         },
         "runtime": {
           "lib/net8.0-windows7.0/LiveChartsCore.SkiaSharpView.WinForms.dll": {
-            "assemblyVersion": "2.1.0.0",
-            "fileVersion": "2.1.0.0",
+            "assemblyVersion": "2.2.0.0",
+            "fileVersion": "2.2.0.0",
             "localPath": "LiveChartsCore.SkiaSharpView.WinForms.dll"
           }
         }
@@ -723,33 +741,33 @@
           }
         }
       },
-      "SkiaSharp/3.119.1": {
+      "SkiaSharp/3.119.2": {
         "dependencies": {
-          "SkiaSharp.NativeAssets.Win32": "3.119.1",
-          "SkiaSharp.NativeAssets.macOS": "3.119.1"
+          "SkiaSharp.NativeAssets.Win32": "3.119.2",
+          "SkiaSharp.NativeAssets.macOS": "3.119.2"
         },
         "runtime": {
           "lib/net8.0/SkiaSharp.dll": {
             "assemblyVersion": "3.119.0.0",
-            "fileVersion": "3.119.1.0",
+            "fileVersion": "3.119.2.0",
             "localPath": "SkiaSharp.dll"
           }
         }
       },
-      "SkiaSharp.HarfBuzz/3.119.1": {
+      "SkiaSharp.HarfBuzz/3.119.2": {
         "dependencies": {
-          "HarfBuzzSharp": "8.3.1.2",
-          "SkiaSharp": "3.119.1"
+          "HarfBuzzSharp": "8.3.1.3",
+          "SkiaSharp": "3.119.2"
         },
         "runtime": {
           "lib/net8.0/SkiaSharp.HarfBuzz.dll": {
             "assemblyVersion": "3.119.0.0",
-            "fileVersion": "3.119.1.0",
+            "fileVersion": "3.119.2.0",
             "localPath": "SkiaSharp.HarfBuzz.dll"
           }
         }
       },
-      "SkiaSharp.NativeAssets.macOS/3.119.1": {
+      "SkiaSharp.NativeAssets.macOS/3.119.2": {
         "runtimeTargets": {
           "runtimes/osx/native/libSkiaSharp.dylib": {
             "rid": "osx",
@@ -759,7 +777,7 @@
           }
         }
       },
-      "SkiaSharp.NativeAssets.Win32/3.119.1": {
+      "SkiaSharp.NativeAssets.Win32/3.119.2": {
         "runtimeTargets": {
           "runtimes/win-arm64/native/libSkiaSharp.dll": {
             "rid": "win-arm64",
@@ -767,43 +785,61 @@
             "fileVersion": "0.0.0.0",
             "localPath": "runtimes/win-arm64/native/libSkiaSharp.dll"
           },
+          "runtimes/win-arm64/native/libSkiaSharp.pdb": {
+            "rid": "win-arm64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-arm64/native/libSkiaSharp.pdb"
+          },
           "runtimes/win-x64/native/libSkiaSharp.dll": {
             "rid": "win-x64",
             "assetType": "native",
             "fileVersion": "0.0.0.0",
             "localPath": "runtimes/win-x64/native/libSkiaSharp.dll"
           },
+          "runtimes/win-x64/native/libSkiaSharp.pdb": {
+            "rid": "win-x64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-x64/native/libSkiaSharp.pdb"
+          },
           "runtimes/win-x86/native/libSkiaSharp.dll": {
             "rid": "win-x86",
             "assetType": "native",
             "fileVersion": "0.0.0.0",
             "localPath": "runtimes/win-x86/native/libSkiaSharp.dll"
+          },
+          "runtimes/win-x86/native/libSkiaSharp.pdb": {
+            "rid": "win-x86",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-x86/native/libSkiaSharp.pdb"
           }
         }
       },
-      "SkiaSharp.Views.Desktop.Common/3.119.1": {
+      "SkiaSharp.Views.Desktop.Common/3.119.2": {
         "dependencies": {
-          "SkiaSharp": "3.119.1"
+          "SkiaSharp": "3.119.2"
         },
         "runtime": {
           "lib/net8.0/SkiaSharp.Views.Desktop.Common.dll": {
             "assemblyVersion": "3.119.0.0",
-            "fileVersion": "3.119.1.0",
+            "fileVersion": "3.119.2.0",
             "localPath": "SkiaSharp.Views.Desktop.Common.dll"
           }
         }
       },
-      "SkiaSharp.Views.WindowsForms/3.119.1": {
+      "SkiaSharp.Views.WindowsForms/3.119.2": {
         "dependencies": {
           "OpenTK": "3.1.0",
           "OpenTK.GLControl": "3.1.0",
-          "SkiaSharp": "3.119.1",
-          "SkiaSharp.Views.Desktop.Common": "3.119.1"
+          "SkiaSharp": "3.119.2",
+          "SkiaSharp.Views.Desktop.Common": "3.119.2"
         },
         "runtime": {
           "lib/net462/SkiaSharp.Views.WindowsForms.dll": {
             "assemblyVersion": "3.119.0.0",
-            "fileVersion": "3.119.1.0",
+            "fileVersion": "3.119.2.0",
             "localPath": "SkiaSharp.Views.WindowsForms.dll"
           }
         }
@@ -1081,26 +1117,26 @@
       "path": "fastreport.opensource.export.pdfsimple/2027.1.0",
       "hashPath": "fastreport.opensource.export.pdfsimple.2027.1.0.nupkg.sha512"
     },
-    "HarfBuzzSharp/8.3.1.2": {
+    "HarfBuzzSharp/8.3.1.3": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-fqZTo17dEIn/u/YZ1A6avsmF8BYoLSvDsHm+uDp38wortckHWZhJ5pMwJW97xTeOZ9/oxqwUQfRMkf6ni9s5Gw==",
-      "path": "harfbuzzsharp/8.3.1.2",
-      "hashPath": "harfbuzzsharp.8.3.1.2.nupkg.sha512"
+      "sha512": "sha512-NGZ2+ZVNPM+NdHB/asW0/ykWngyHWwcqjrbN2nDeH1B/aptPGlCUl8wkQ2cSJxw5fdWgdmIPmNuTPWpLwNVXWg==",
+      "path": "harfbuzzsharp/8.3.1.3",
+      "hashPath": "harfbuzzsharp.8.3.1.3.nupkg.sha512"
     },
-    "HarfBuzzSharp.NativeAssets.macOS/8.3.1.2": {
+    "HarfBuzzSharp.NativeAssets.macOS/8.3.1.3": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-+0NtlZSQA540z6VpVoajXldvAOuj5D+BWceh70U3YApxcpUKD/5hjdbdzvyhRaTSTCSZNjRxeaWpBpgJ1U1YcQ==",
-      "path": "harfbuzzsharp.nativeassets.macos/8.3.1.2",
-      "hashPath": "harfbuzzsharp.nativeassets.macos.8.3.1.2.nupkg.sha512"
+      "sha512": "sha512-KPTq0xnslkI6nAo0jh3ptcQPJvZZr7MWYXa2jUe4SnHc9q+JlHElmNXp0sfFoiTgoCX7WOYpYsurypuH9Gehxw==",
+      "path": "harfbuzzsharp.nativeassets.macos/8.3.1.3",
+      "hashPath": "harfbuzzsharp.nativeassets.macos.8.3.1.3.nupkg.sha512"
     },
-    "HarfBuzzSharp.NativeAssets.Win32/8.3.1.2": {
+    "HarfBuzzSharp.NativeAssets.Win32/8.3.1.3": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-qmYJsYtOPVeLg7NQoKO5fq1oc5mRKzdgxBXWICx0R03epZ1RIsuzgWRFhVNN0br3c+J+9rIQhy0SXdBwVv0ebA==",
-      "path": "harfbuzzsharp.nativeassets.win32/8.3.1.2",
-      "hashPath": "harfbuzzsharp.nativeassets.win32.8.3.1.2.nupkg.sha512"
+      "sha512": "sha512-bx8CE8Js+XGX8PUxAHCBDEORt5aaBYtMN4Hr9QFs57Xithh6yjUyYqksizH6eRDhJkwsGI+SXWmPmMm8lZC9Pw==",
+      "path": "harfbuzzsharp.nativeassets.win32/8.3.1.3",
+      "hashPath": "harfbuzzsharp.nativeassets.win32.8.3.1.3.nupkg.sha512"
     },
     "Humanizer.Core/2.14.1": {
       "type": "package",
@@ -1109,26 +1145,26 @@
       "path": "humanizer.core/2.14.1",
       "hashPath": "humanizer.core.2.14.1.nupkg.sha512"
     },
-    "LiveChartsCore/2.1.0-dev-798": {
+    "LiveChartsCore/2.2.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-li2dRz6KwwJvcILkqcSetiIwfEknCV40f11mhljM7Qkrrzyyy9D+i3mF+a8Oc5wWjHb90pR8WAMiGzU3bWANnQ==",
-      "path": "livechartscore/2.1.0-dev-798",
-      "hashPath": "livechartscore.2.1.0-dev-798.nupkg.sha512"
+      "sha512": "sha512-7eBSjKr9GgrOzUPe3wwOs2B50KEIpFkYxRpYW6GWdmQJYrNn9y7PzLxL/jTQk+wbhahDnNZ281yIJsoqqxzhgw==",
+      "path": "livechartscore/2.2.0",
+      "hashPath": "livechartscore.2.2.0.nupkg.sha512"
     },
-    "LiveChartsCore.SkiaSharpView/2.1.0-dev-798": {
+    "LiveChartsCore.SkiaSharpView/2.2.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-AG9Bxny/7EGoZhxCwbotl3anYoV5vk300X/HQiTkOiT1w2Irism7gOPuXJInPVdxqGNmlrDyM06oVCvdFJuvVA==",
-      "path": "livechartscore.skiasharpview/2.1.0-dev-798",
-      "hashPath": "livechartscore.skiasharpview.2.1.0-dev-798.nupkg.sha512"
+      "sha512": "sha512-mfffHDIJfxHRiIqWa4Hwsq4NPYmwp9rThOW8TsrJrAZGAqtSigzTBWJtUAxYYGb2ZJI+Q0jd2qYpxnqGBoAGsA==",
+      "path": "livechartscore.skiasharpview/2.2.0",
+      "hashPath": "livechartscore.skiasharpview.2.2.0.nupkg.sha512"
     },
-    "LiveChartsCore.SkiaSharpView.WinForms/2.1.0-dev-798": {
+    "LiveChartsCore.SkiaSharpView.WinForms/2.2.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-ZMzxqNN6N0IdaKjzCvk/DDC4caFE+AbQLPRwIMdD5pJVB11icfn6FV7VIqkQC2wGeXunfa3Zmz1l3DvHQJSNyQ==",
-      "path": "livechartscore.skiasharpview.winforms/2.1.0-dev-798",
-      "hashPath": "livechartscore.skiasharpview.winforms.2.1.0-dev-798.nupkg.sha512"
+      "sha512": "sha512-/LZpHWjDKM4Vuk+25dVgAWt1uxEt5tgaTFK500INJnZbiN6lJ42GcQH06nCiywgQMpLn5MoFEq8B3do1SmFoCA==",
+      "path": "livechartscore.skiasharpview.winforms/2.2.0",
+      "hashPath": "livechartscore.skiasharpview.winforms.2.2.0.nupkg.sha512"
     },
     "Microsoft.Bcl.AsyncInterfaces/6.0.0": {
       "type": "package",
@@ -1312,47 +1348,47 @@
       "path": "opentk.glcontrol/3.1.0",
       "hashPath": "opentk.glcontrol.3.1.0.nupkg.sha512"
     },
-    "SkiaSharp/3.119.1": {
+    "SkiaSharp/3.119.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-+Ru1BTSZQne3Vp+vbSb50Ke3Nlc3ZnItxx4+751J9WZ8YzLKAV/n+9DAo4zFTyeCI//ueT63c+VybmTTpYBEiw==",
-      "path": "skiasharp/3.119.1",
-      "hashPath": "skiasharp.3.119.1.nupkg.sha512"
+      "sha512": "sha512-nmy2dOFWPvQKMglfpjz8+/xQQcSrL9jzul3cUyzCJVSwrmSAw+6B1sEgU7jt6NZBptwGq2k/V0kjyu2GizMFtg==",
+      "path": "skiasharp/3.119.2",
+      "hashPath": "skiasharp.3.119.2.nupkg.sha512"
     },
-    "SkiaSharp.HarfBuzz/3.119.1": {
+    "SkiaSharp.HarfBuzz/3.119.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-+Lu9kCmxgEJVUeIljhEOgrB4dr4iwPP08jgswKk3bGPUwInmqDGUUriMoYD9prFlVa0wOWDLG/hfl3HIHNJHRg==",
-      "path": "skiasharp.harfbuzz/3.119.1",
-      "hashPath": "skiasharp.harfbuzz.3.119.1.nupkg.sha512"
+      "sha512": "sha512-/zabpNJYLU8k23N5JH92jGNNTrj/0CxbMbr/W/9aX9wzyTbypSKVo7/Pl6jVBZSqCI42vZAhv1akvV+SDiatzg==",
+      "path": "skiasharp.harfbuzz/3.119.2",
+      "hashPath": "skiasharp.harfbuzz.3.119.2.nupkg.sha512"
     },
-    "SkiaSharp.NativeAssets.macOS/3.119.1": {
+    "SkiaSharp.NativeAssets.macOS/3.119.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-6hR3BdLhApjDxR1bFrJ7/lMydPfI01s3K+3WjIXFUlfC0MFCFCwRzv+JtzIkW9bDXs7XUVQS+6EVf0uzCasnGQ==",
-      "path": "skiasharp.nativeassets.macos/3.119.1",
-      "hashPath": "skiasharp.nativeassets.macos.3.119.1.nupkg.sha512"
+      "sha512": "sha512-I2jMGQ/26KOnc6iAoR+Mxh9vSJJ2vioJyj9aJ9OL5yEZyXothXJxf4vBMqnSaiXMqiiU1scG7KqtT0CLkmMmWA==",
+      "path": "skiasharp.nativeassets.macos/3.119.2",
+      "hashPath": "skiasharp.nativeassets.macos.3.119.2.nupkg.sha512"
     },
-    "SkiaSharp.NativeAssets.Win32/3.119.1": {
+    "SkiaSharp.NativeAssets.Win32/3.119.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-8C4GSXVJqSr0y3Tyyv5jz6MJSTVUyYkMjeKrzK+VyZPGLo89MNoUEclVuYahzOCDdtbfXrd2HtxXfDuvoSXrUw==",
-      "path": "skiasharp.nativeassets.win32/3.119.1",
-      "hashPath": "skiasharp.nativeassets.win32.3.119.1.nupkg.sha512"
+      "sha512": "sha512-uYe+da6+GXVgPKkCopzvIZ83DmC8SXXKeUAPrNcztJNsg0SjPQAxfKMOPZqmVjbzznrq/QUIjLUlJSZV/e0IPA==",
+      "path": "skiasharp.nativeassets.win32/3.119.2",
+      "hashPath": "skiasharp.nativeassets.win32.3.119.2.nupkg.sha512"
     },
-    "SkiaSharp.Views.Desktop.Common/3.119.1": {
+    "SkiaSharp.Views.Desktop.Common/3.119.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-unNGZH3G9zpumcRcWmF9I7XcdvSd5I0hhhlj78UTlZPIXL98jRTmcxGsMiR/949uD3hWhFhT48C0jf/9izMD4A==",
-      "path": "skiasharp.views.desktop.common/3.119.1",
-      "hashPath": "skiasharp.views.desktop.common.3.119.1.nupkg.sha512"
+      "sha512": "sha512-JDHJZw4aFzPQKsmrCPvsuXcW4Qc4psMqdmOLYPw1dt6iInsErOWTUj22EUyGLwd52WDdslQLmYsUMZ1lVS3u8A==",
+      "path": "skiasharp.views.desktop.common/3.119.2",
+      "hashPath": "skiasharp.views.desktop.common.3.119.2.nupkg.sha512"
     },
-    "SkiaSharp.Views.WindowsForms/3.119.1": {
+    "SkiaSharp.Views.WindowsForms/3.119.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-RrWTIlbibYuTDkvtE9wCQu7Jb/A+YDu/qsgr7k8y/I/HuNgtLMq3MXp1GTBAF3ApAvZ8srYOCWIWcP19IXJUnw==",
-      "path": "skiasharp.views.windowsforms/3.119.1",
-      "hashPath": "skiasharp.views.windowsforms.3.119.1.nupkg.sha512"
+      "sha512": "sha512-w/luCGOkt6QN2ylR6BYzP786BBCvxy2pDeOg2TwkKfCbg7s8M480Bqev6zqcQaT4yT/9f6TMLUevRYlQTKlWEQ==",
+      "path": "skiasharp.views.windowsforms/3.119.2",
+      "hashPath": "skiasharp.views.windowsforms.3.119.2.nupkg.sha512"
     },
     "SQLitePCLRaw.bundle_e_sqlite3/2.1.13": {
       "type": "package",

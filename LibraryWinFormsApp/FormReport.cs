@@ -14,6 +14,43 @@ public partial class FormReport : Form
     {
         InitializeComponent();
         _context = context;
+        //bookExchangeBindingSource.DataSource = _context.BookExchange.ToList();
+        // Убираем дубликаты из списка
+        comboBoxCustomerFilter.DataSource = _context.BookExchange.Select(x => x.CustomerId).Distinct().ToList();
+        comboBoxStuffFilter.DataSource = _context.BookExchange.Select(x => x.StuffId).Distinct().ToList();
+        comboBoxBookFilter.DataSource = _context.BookExchange.Select(x => x.BookId).Distinct().ToList();
+        comboBoxOperationFilter.DataSource = _context.BookExchange.Select(x => x.OperationName).Distinct().ToList();
+        comboBoxDateFilter.DataSource = _context.BookExchange.Select(x => x.DateOperation).Distinct().ToList();
+
+        // Начальные значения
+        comboBoxCustomerFilter.SelectedIndex = -1;
+        comboBoxStuffFilter.SelectedIndex = -1;
+        comboBoxBookFilter.SelectedIndex = -1;
+        comboBoxOperationFilter.SelectedIndex = -1;
+        comboBoxDateFilter.SelectedIndex = -1;
+
+    }
+
+    private sealed class BookReportRow
+    {
+        public int Id { get; init; }
+        public int InvNumber { get; init; }
+        public string BookName { get; init; } = string.Empty;
+        public string BookAuthor { get; init; } = string.Empty;
+        public string BookPublisher { get; init; } = string.Empty;
+        public string PublicationYear { get; init; } = string.Empty;
+        public string Genre { get; init; } = string.Empty;
+    }
+
+    private sealed class BookExchangeReportRow
+    {
+        public int Id { get; init; }
+        public string OperationName { get; init; } = string.Empty;
+        public int BookInvNumber { get; init; }
+        public string BookName { get; init; } = string.Empty;
+        public string CustomerName { get; init; } = string.Empty;
+        public string StuffName { get; init; } = string.Empty;
+        public string DateOperation { get; init; } = string.Empty;
     }
 
     private void buttonCreateReport_Click(object sender, EventArgs e)
@@ -65,11 +102,29 @@ public partial class FormReport : Form
             }
             else
             {
-                var exchanges = _context.BookExchange
-                    .AsNoTracking()
-                    .Include(x => x.Book)
-                    .Include(x => x.Stuff)
-                    .Include(x => x.Customer)
+                var query = _context.BookExchange
+                    .AsNoTracking();
+                if (comboBoxCustomerFilter.SelectedIndex != -1)
+                {
+                    query = query.Where(x => x.CustomerId == (int)comboBoxCustomerFilter.SelectedValue);
+                }
+                if (comboBoxStuffFilter.SelectedIndex != -1) 
+                {
+                    query = query.Where(x => x.StuffId == (int)comboBoxStuffFilter.SelectedValue);
+                }
+                if (comboBoxBookFilter.SelectedIndex != -1)
+                {
+                    query = query.Where(x => x.BookId == (int)comboBoxBookFilter.SelectedValue);
+                }
+                if (comboBoxOperationFilter.SelectedIndex != -1)
+                {
+                    query = query.Where(x => x.OperationName == comboBoxOperationFilter.SelectedValue.ToString());
+                }
+                if (comboBoxDateFilter.SelectedIndex != -1)
+                {
+                    query = query.Where(x => x.DateOperation.ToString() == comboBoxDateFilter.SelectedValue);
+                }
+                var exchanges = query
                     .OrderByDescending(x => x.DateOperation)
                     .ThenBy(x => x.Id)
                     .Select(x => new BookExchangeReportRow
@@ -115,25 +170,48 @@ public partial class FormReport : Form
         }
     }
 
-    private sealed class BookReportRow
+    private void comboBoxReport_SelectedIndexChanged(object sender, EventArgs e)
     {
-        public int Id { get; init; }
-        public int InvNumber { get; init; }
-        public string BookName { get; init; } = string.Empty;
-        public string BookAuthor { get; init; } = string.Empty;
-        public string BookPublisher { get; init; } = string.Empty;
-        public string PublicationYear { get; init; } = string.Empty;
-        public string Genre { get; init; } = string.Empty;
+        if (comboBoxReport.SelectedIndex == 0)
+        {
+            comboBoxCustomerFilter.Enabled = false;
+            comboBoxStuffFilter.Enabled = false;
+            comboBoxBookFilter.Enabled = false;
+            comboBoxOperationFilter.Enabled = false;
+            comboBoxDateFilter.Enabled = false;
+        }
+        else
+        {
+            comboBoxCustomerFilter.Enabled = true;
+            comboBoxStuffFilter.Enabled = true;
+            comboBoxBookFilter.Enabled = true;
+            comboBoxOperationFilter.Enabled = true;
+            comboBoxDateFilter.Enabled = true;
+        }
     }
 
-    private sealed class BookExchangeReportRow
+    private void buttonClearCustomer_Click(object sender, EventArgs e)
     {
-        public int Id { get; init; }
-        public string OperationName { get; init; } = string.Empty;
-        public int BookInvNumber { get; init; }
-        public string BookName { get; init; } = string.Empty;
-        public string CustomerName { get; init; } = string.Empty;
-        public string StuffName { get; init; } = string.Empty;
-        public string DateOperation { get; init; } = string.Empty;
+        comboBoxCustomerFilter.SelectedIndex = -1;
+    }
+
+    private void buttonClearStuff_Click(object sender, EventArgs e)
+    {
+        comboBoxStuffFilter.SelectedIndex = -1;
+    }
+
+    private void buttonClearBook_Click(object sender, EventArgs e)
+    {
+        comboBoxBookFilter.SelectedIndex = -1;
+    }
+
+    private void buttonClearOperation_Click(object sender, EventArgs e)
+    {
+        comboBoxOperationFilter.SelectedIndex = -1;
+    }
+
+    private void buttonClearDate_Click(object sender, EventArgs e)
+    {
+        comboBoxDateFilter.SelectedIndex = -1;
     }
 }

@@ -62,7 +62,7 @@
             },
             "LiveChartsCore.SkiaSharpView.WinForms": {
               "target": "Package",
-              "version": "[2.1.0-dev-798, )"
+              "version": "[2.2.0, )"
             },
             "Microsoft.EntityFrameworkCore": {
               "target": "Package",
