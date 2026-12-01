@@ -46,6 +46,7 @@ public partial class FormStatisticBook : Form
                 Values = genreData
                 .Select(g => (double)g.BookCount)
                 .ToArray()
+                
             }
         };
         // Названия жанров
@@ -56,7 +57,16 @@ public partial class FormStatisticBook : Form
                 Labels = genreData
                 .Select(g => g.GenreName)
                 .ToArray(),
-                LabelsRotation = 15
+                LabelsRotation = 15,
+            }
+        };
+        cartesianChart1.YAxes = new Axis[]
+        {
+            new Axis
+            {
+                Name = "Количество книг",
+                MinLimit = 0,
+                MinStep = 1
             }
         };
         cartesianChart1.Series = bookSeries;
