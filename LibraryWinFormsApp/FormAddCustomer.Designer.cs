@@ -230,6 +230,7 @@
             Controls.Add(buttonCancelAddCustomer);
             Controls.Add(buttonConfirmAddCustomer);
             Controls.Add(groupBoxAddCustomer);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximumSize = new Size(525, 369);
             MinimumSize = new Size(525, 369);
             Name = "FormAddCustomer";

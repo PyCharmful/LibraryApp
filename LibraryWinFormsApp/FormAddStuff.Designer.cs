@@ -160,6 +160,7 @@
             Controls.Add(buttonCancelAddStuff);
             Controls.Add(buttonConfirmAddStuff);
             Controls.Add(groupBoxAddStuff);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
             Name = "FormAddStuff";
             Load += FormAddStuff_Load;
             groupBoxAddStuff.ResumeLayout(false);

@@ -208,6 +208,7 @@
             Controls.Add(buttonConfirmEditBook);
             Controls.Add(buttonCancelEditBook);
             Controls.Add(groupBoxEditBook);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximumSize = new Size(474, 357);
             Name = "FormEditBook";
             StartPosition = FormStartPosition.CenterScreen;

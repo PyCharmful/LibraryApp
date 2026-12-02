@@ -169,9 +169,9 @@
             ((System.ComponentModel.ISupportInitialize)dataGridOperations).BeginInit();
             ((System.ComponentModel.ISupportInitialize)bookExchangeBindingSource).BeginInit();
             SuspendLayout();
-            //
+            // 
             // buttonAddBook
-            //
+            // 
             buttonAddBook.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             buttonAddBook.Font = new Font("Segoe UI", 10F);
             buttonAddBook.Location = new Point(8, 461);
@@ -181,9 +181,9 @@
             buttonAddBook.Text = "Добавить";
             buttonAddBook.UseVisualStyleBackColor = true;
             buttonAddBook.Click += buttonAddBook_Click;
-            //
+            // 
             // buttonDeleteBook
-            //
+            // 
             buttonDeleteBook.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             buttonDeleteBook.Font = new Font("Segoe UI", 10F);
             buttonDeleteBook.Location = new Point(123, 461);
@@ -193,9 +193,9 @@
             buttonDeleteBook.Text = "Удалить";
             buttonDeleteBook.UseVisualStyleBackColor = true;
             buttonDeleteBook.Click += buttonDeleteBook_Click;
-            //
+            // 
             // menuStripPanel
-            //
+            // 
             menuStripPanel.Items.AddRange(new ToolStripItem[] { файлToolStripMenuItem, видToolStripMenuItem, справкаToolStripMenuItem });
             menuStripPanel.Location = new Point(0, 0);
             menuStripPanel.Name = "menuStripPanel";
@@ -225,12 +225,12 @@
             видToolStripMenuItem.Text = "Вид";
             // 
             // отчетыToolStripMenuItem
-            //
+            // 
             отчетыToolStripMenuItem.Name = "отчетыToolStripMenuItem";
-            отчетыToolStripMenuItem.Size = new Size(180, 22);
+            отчетыToolStripMenuItem.Size = new Size(174, 22);
             отчетыToolStripMenuItem.Text = "Отчёты FastReport";
             отчетыToolStripMenuItem.Click += отчетыToolStripMenuItem_Click;
-            //
+            // 
             // справкаToolStripMenuItem
             // 
             справкаToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { оПрограммеToolStripMenuItem });
@@ -1316,6 +1316,7 @@
             ClientSize = new Size(1356, 567);
             Controls.Add(tabControlLibrary);
             Controls.Add(menuStripPanel);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
             MainMenuStrip = menuStripPanel;
             MaximumSize = new Size(1372, 606);
             MinimumSize = new Size(1372, 606);

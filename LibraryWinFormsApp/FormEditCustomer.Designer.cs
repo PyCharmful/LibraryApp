@@ -160,6 +160,7 @@
             Controls.Add(buttonConfirmEditCustomer);
             Controls.Add(buttonCancelEditCustomer);
             Controls.Add(groupBoxEditCustomer);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
             Name = "FormEditCustomer";
             Load += FormEditCustomer_Load;
             groupBoxEditCustomer.ResumeLayout(false);

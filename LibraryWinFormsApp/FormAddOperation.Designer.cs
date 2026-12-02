@@ -187,6 +187,7 @@
             Controls.Add(buttonCancelAddOperation);
             Controls.Add(buttonConfirmAddOperation);
             Controls.Add(groupBoxAddOperation);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximumSize = new Size(548, 312);
             MinimumSize = new Size(548, 312);
             Name = "FormAddOperation";
