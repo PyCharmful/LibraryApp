@@ -33,9 +33,9 @@ namespace LibraryWinFormsApp
 
         private void buttonConfirmAddStuff_Click(object sender, EventArgs e)
         {
-            if (textBoxStuffSecondName.Text == string.Empty || textBoxStuffFirstName.Text == string.Empty || textBoxStuffThirdName.Text == string.Empty ||
-                textBoxStuffBirthDate.Text == string.Empty || textBoxStuffJobRole.Text == string.Empty || textBoxStuffPhoneNumber.Text == string.Empty ||
-                textBoxStuffEmail.Text == string.Empty)
+            if (textBoxStuffSecondName.Text.Trim() == string.Empty || textBoxStuffFirstName.Text.Trim() == string.Empty || textBoxStuffThirdName.Text.Trim() == string.Empty ||
+                textBoxStuffBirthDate.Text.Trim() == string.Empty || textBoxStuffJobRole.Text.Trim() == string.Empty || textBoxStuffPhoneNumber.Text.Trim() == string.Empty ||
+                textBoxStuffEmail.Text.Trim() == string.Empty)
             {
                 MessageBox.Show("Введите все данные");
                 return;
@@ -44,13 +44,13 @@ namespace LibraryWinFormsApp
             {
                 var stuff = new Stuff
                 {
-                    SecondName = textBoxStuffSecondName.Text,
-                    FirstName = textBoxStuffFirstName.Text,
-                    ThirdName = textBoxStuffThirdName.Text,
-                    BirthDate = DateOnly.FromDateTime(Convert.ToDateTime(textBoxStuffBirthDate.Text)),
-                    JobRole = textBoxStuffJobRole.Text,
-                    PhoneNumber = textBoxStuffPhoneNumber.Text,
-                    Email = textBoxStuffEmail.Text
+                    SecondName = textBoxStuffSecondName.Text.Trim(),
+                    FirstName = textBoxStuffFirstName.Text.Trim(),
+                    ThirdName = textBoxStuffThirdName.Text.Trim(),
+                    BirthDate = DateOnly.FromDateTime(Convert.ToDateTime(textBoxStuffBirthDate.Text.Trim())),
+                    JobRole = textBoxStuffJobRole.Text.Trim(),
+                    PhoneNumber = textBoxStuffPhoneNumber.Text.Trim(),
+                    Email = textBoxStuffEmail.Text.Trim()
                 };
                 _context.Stuff.Add(stuff);
                 _context.SaveChanges();

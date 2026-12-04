@@ -33,8 +33,8 @@ namespace LibraryWinFormsApp
         }
         private void buttonConfirmAddBook_Click(object sender, EventArgs e)
         {
-            if (textBoxBookInvNumber.Text == string.Empty || textBoxBookName.Text == string.Empty || textBoxBookAuthor.Text == string.Empty || 
-                textBoxBookPublisher.Text == string.Empty || textBoxBookPublicationYear.Text == string.Empty || textBoxBookGenre.Text == string.Empty)
+            if (textBoxBookInvNumber.Text.Trim() == string.Empty || textBoxBookName.Text.Trim() == string.Empty || textBoxBookAuthor.Text.Trim() == string.Empty || 
+                textBoxBookPublisher.Text.Trim() == string.Empty || textBoxBookPublicationYear.Text.Trim() == string.Empty || textBoxBookGenre.Text.Trim() == string.Empty)
             {
                 MessageBox.Show("Введите все данные");
                 return;
@@ -43,12 +43,12 @@ namespace LibraryWinFormsApp
             {
                 var book = new Book
                 {
-                    InvNumber = int.Parse(textBoxBookInvNumber.Text),
-                    BookName = textBoxBookName.Text,
-                    BookAuthor = textBoxBookAuthor.Text,
-                    BookPublisher = textBoxBookPublisher.Text,
-                    PublicationYear = textBoxBookPublicationYear.Text,
-                    Genre = textBoxBookGenre.Text
+                    InvNumber = int.Parse(textBoxBookInvNumber.Text.Trim()),
+                    BookName = textBoxBookName.Text.Trim(),
+                    BookAuthor = textBoxBookAuthor.Text.Trim(),
+                    BookPublisher = textBoxBookPublisher.Text.Trim(),
+                    PublicationYear = textBoxBookPublicationYear.Text.Trim(),
+                    Genre = textBoxBookGenre.Text.Trim()
                 };
                 _context.Books.Add(book);
                 _context.SaveChanges();

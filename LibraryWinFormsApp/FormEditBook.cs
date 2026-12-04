@@ -49,11 +49,11 @@ namespace LibraryWinFormsApp
         private void buttonConfirmEditBook_Click(object sender, EventArgs e)
         {
             List<string> errors = new List<string>();
-            if (int.TryParse(textBoxBookInvNumber.Text, out int a) == false)
+            if (int.TryParse(textBoxBookInvNumber.Text.Trim(), out int a) == false)
             {
                 errors.Add("Введите корректный инвентарный номер.");
             }
-            if (int.TryParse(textBoxBookPublicationYear.Text, out int b) == false)
+            if (int.TryParse(textBoxBookPublicationYear.Text.Trim(), out int b) == false)
             {
                 errors.Add("Введите корректный год.");
             }
@@ -65,12 +65,12 @@ namespace LibraryWinFormsApp
                 MessageBox.Show(message);
                 return;
             }
-            _book.InvNumber = int.Parse(textBoxBookInvNumber.Text);
-            _book.BookName = textBoxBookName.Text;
-            _book.BookAuthor = textBoxBookAuthor.Text;
-            _book.BookPublisher = textBoxBookPublisher.Text;
-            _book.PublicationYear = textBoxBookPublicationYear.Text;
-            _book.Genre = textBoxBookGenre.Text;
+            _book.InvNumber = int.Parse(textBoxBookInvNumber.Text.Trim());
+            _book.BookName = textBoxBookName.Text.Trim();
+            _book.BookAuthor = textBoxBookAuthor.Text.Trim();
+            _book.BookPublisher = textBoxBookPublisher.Text.Trim();
+            _book.PublicationYear = textBoxBookPublicationYear.Text.Trim();
+            _book.Genre = textBoxBookGenre.Text.Trim();
             _context.Books.Update(_book);
             _context.SaveChanges();
             DialogResult = DialogResult.OK;

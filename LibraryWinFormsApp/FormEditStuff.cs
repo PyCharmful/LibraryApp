@@ -33,21 +33,21 @@ namespace LibraryWinFormsApp
         {
             List<string> errors = new List<string>();
             
-            _stuff.SecondName = textBoxStuffSecondName.Text;
-            _stuff.FirstName = textBoxStuffFirstName.Text;
-            _stuff.ThirdName = textBoxStuffThirdName.Text;
+            _stuff.SecondName = textBoxStuffSecondName.Text.Trim();
+            _stuff.FirstName = textBoxStuffFirstName.Text.Trim();
+            _stuff.ThirdName = textBoxStuffThirdName.Text.Trim();
             try
             {
-                _stuff.BirthDate = DateOnly.FromDateTime(Convert.ToDateTime(textBoxStuffBirthDate.Text));
+                _stuff.BirthDate = DateOnly.FromDateTime(Convert.ToDateTime(textBoxStuffBirthDate.Text.Trim()));
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Введите корректную дату рождения");
                 return;
             }
-            _stuff.JobRole = textBoxStuffJobRole.Text;
-            _stuff.PhoneNumber = textBoxStuffPhoneNumber.Text;
-            _stuff.Email = textBoxStuffEmail.Text;
+            _stuff.JobRole = textBoxStuffJobRole.Text.Trim();
+            _stuff.PhoneNumber = textBoxStuffPhoneNumber.Text.Trim();
+            _stuff.Email = textBoxStuffEmail.Text.Trim();
             _context.Stuff.Update(_stuff);
             _context.SaveChanges();
             DialogResult = DialogResult.OK;

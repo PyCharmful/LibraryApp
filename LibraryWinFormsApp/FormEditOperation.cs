@@ -50,9 +50,9 @@ namespace LibraryWinFormsApp
         }
         private void buttonConfirmEditOperation_Click(object sender, EventArgs e)
         {
-            var newBookId = _context.Books.FirstOrDefault(x => x.InvNumber == ToIntOrNull(textBoxOperationBookInvNumber.Text))?.Id ?? 0;
-            var customerIDExist = _context.Customers.FirstOrDefault(x => x.Id == ToIntOrNull(textBoxOperationCustomerID.Text))?.Id;
-            var stuffIDExist = _context.Stuff.FirstOrDefault(x => x.Id == ToIntOrNull(textBoxOperationStuffID.Text))?.Id;
+            var newBookId = _context.Books.FirstOrDefault(x => x.InvNumber == ToIntOrNull(textBoxOperationBookInvNumber.Text.Trim()))?.Id ?? 0;
+            var customerIDExist = _context.Customers.FirstOrDefault(x => x.Id == ToIntOrNull(textBoxOperationCustomerID.Text.Trim()))?.Id;
+            var stuffIDExist = _context.Stuff.FirstOrDefault(x => x.Id == ToIntOrNull(textBoxOperationStuffID.Text.Trim()))?.Id;
             List<string> errors = new List<string>();
             if (newBookId == 0)
             {
@@ -75,8 +75,8 @@ namespace LibraryWinFormsApp
             }
             _operation.OperationName = comboBoxOperationName.SelectedItem.ToString();
             _operation.BookId = newBookId;
-            _operation.StuffId = int.Parse(textBoxOperationStuffID.Text);
-            _operation.CustomerId = int.Parse(textBoxOperationCustomerID.Text);
+            _operation.StuffId = int.Parse(textBoxOperationStuffID.Text.Trim());
+            _operation.CustomerId = int.Parse(textBoxOperationCustomerID.Text.Trim());
             _operation.DateOperation = DateOnly.FromDateTime(dateTimePickerOperationDate.Value);
             _context.BookExchange.Update(_operation);
             _context.SaveChanges();

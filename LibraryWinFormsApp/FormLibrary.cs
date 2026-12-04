@@ -57,37 +57,44 @@ namespace LibraryWinFormsApp
 
         private void buttonStuffFind_Click(object sender, EventArgs e)
         {
-            var query = _context.Stuff.AsQueryable();
-            if (!string.IsNullOrWhiteSpace(textBoxStuffSecondName.Text))
+            try
             {
-                query = query.Where(x => x.SecondName == textBoxStuffSecondName.Text);
+                var query = _context.Stuff.AsQueryable();
+                if (!string.IsNullOrWhiteSpace(textBoxStuffSecondName.Text.Trim()))
+                {
+                    query = query.Where(x => x.SecondName == textBoxStuffSecondName.Text.Trim());
+                }
+                if (!string.IsNullOrWhiteSpace(textBoxStuffFirstName.Text.Trim()))
+                {
+                    query = query.Where(x => x.FirstName == textBoxStuffSecondName.Text.Trim());
+                }
+                if (!string.IsNullOrWhiteSpace(textBoxStuffThirdName.Text.Trim()))
+                {
+                    query = query.Where(x => x.ThirdName == textBoxStuffThirdName.Text.Trim());
+                }
+                if (!string.IsNullOrWhiteSpace(textBoxStuffBirthDate.Text.Trim()))
+                {
+                    query = query.Where(x => x.BirthDate == DateOnly.FromDateTime(Convert.ToDateTime(textBoxStuffBirthDate.Text.Trim())));
+                }
+                if (!string.IsNullOrWhiteSpace(textBoxStuffJobRole.Text.Trim()))
+                {
+                    query = query.Where(x => x.JobRole == textBoxStuffJobRole.Text.Trim());
+                }
+                if (!string.IsNullOrWhiteSpace(textBoxStuffPhoneNumber.Text.Trim()))
+                {
+                    query = query.Where(x => x.PhoneNumber == textBoxStuffPhoneNumber.Text.Trim());
+                }
+                if (!string.IsNullOrWhiteSpace(textBoxStuffEmail.Text.Trim()))
+                {
+                    query = query.Where(x => x.Email == textBoxStuffEmail.Text.Trim());
+                }
+                var stuff = query.ToList();
+                stuffBindingSource.DataSource = stuff;
             }
-            if (!string.IsNullOrWhiteSpace(textBoxStuffFirstName.Text))
+            catch (Exception ex)
             {
-                query = query.Where(x => x.FirstName == textBoxStuffSecondName.Text);
+                MessageBox.Show("Некорректные данные", "Ошибка", MessageBoxButtons.OK);
             }
-            if (!string.IsNullOrWhiteSpace(textBoxStuffThirdName.Text))
-            {
-                query = query.Where(x => x.ThirdName == textBoxStuffThirdName.Text);
-            }
-            if (!string.IsNullOrWhiteSpace(textBoxStuffBirthDate.Text))
-            {
-                query = query.Where(x => x.BirthDate == DateOnly.FromDateTime(Convert.ToDateTime(textBoxStuffBirthDate.Text)));
-            }
-            if (!string.IsNullOrWhiteSpace(textBoxStuffJobRole.Text))
-            {
-                query = query.Where(x => x.JobRole == textBoxStuffJobRole.Text);
-            }
-            if (!string.IsNullOrWhiteSpace(textBoxStuffPhoneNumber.Text))
-            {
-                query = query.Where(x => x.PhoneNumber == textBoxStuffPhoneNumber.Text);
-            }
-            if (!string.IsNullOrWhiteSpace(textBoxStuffEmail.Text))
-            {
-                query = query.Where(x => x.Email == textBoxStuffEmail.Text);
-            }
-            var stuff = query.ToList();
-            stuffBindingSource.DataSource = stuff;
         }
         // Практическая работа №3
         private void FormLibrary_Load(object sender, EventArgs e)
@@ -186,33 +193,40 @@ namespace LibraryWinFormsApp
         // Поиск книги
         private void buttonBookFind_Click(object sender, EventArgs e)
         {
-            var query = _context.Books.AsQueryable();
-            if (!string.IsNullOrWhiteSpace(textBoxBookInvNumber.Text))
+            try
             {
-                query = query.Where(x => x.InvNumber == Convert.ToInt32(textBoxBookInvNumber.Text));
+                var query = _context.Books.AsQueryable();
+                if (!string.IsNullOrWhiteSpace(textBoxBookInvNumber.Text.Trim()))
+                {
+                    query = query.Where(x => x.InvNumber == Convert.ToInt32(textBoxBookInvNumber.Text.Trim()));
+                }
+                if (!string.IsNullOrWhiteSpace(textBoxBookName.Text.Trim()))
+                {
+                    query = query.Where(x => x.BookName == textBoxBookName.Text.Trim());
+                }
+                if (!string.IsNullOrWhiteSpace(textBoxBookAuthor.Text.Trim()))
+                {
+                    query = query.Where(x => x.BookAuthor == textBoxBookAuthor.Text.Trim());
+                }
+                if (!string.IsNullOrWhiteSpace(textBoxBookPublisher.Text.Trim()))
+                {
+                    query = query.Where(x => x.BookPublisher == textBoxBookPublisher.Text.Trim());
+                }
+                if (!string.IsNullOrWhiteSpace(textBoxPublicationYear.Text.Trim()))
+                {
+                    query = query.Where(x => x.PublicationYear == textBoxPublicationYear.Text.Trim());
+                }
+                if (!string.IsNullOrWhiteSpace(textBoxGenre.Text.Trim()))
+                {
+                    query = query.Where(x => x.Genre == textBoxGenre.Text.Trim());
+                }
+                var book = query.ToList();
+                bookBindingSource.DataSource = book;
             }
-            if (!string.IsNullOrWhiteSpace(textBoxBookName.Text))
+            catch (Exception ex)
             {
-                query = query.Where(x => x.BookName == textBoxBookName.Text);
+                MessageBox.Show("Некорректные данные", "Ошибка", MessageBoxButtons.OK);
             }
-            if (!string.IsNullOrWhiteSpace(textBoxBookAuthor.Text))
-            {
-                query = query.Where(x => x.BookAuthor == textBoxBookAuthor.Text);
-            }
-            if (!string.IsNullOrWhiteSpace(textBoxBookPublisher.Text))
-            {
-                query = query.Where(x => x.BookPublisher == textBoxBookPublisher.Text);
-            }
-            if (!string.IsNullOrWhiteSpace(textBoxPublicationYear.Text))
-            {
-                query = query.Where(x => x.PublicationYear == textBoxPublicationYear.Text);
-            }
-            if (!string.IsNullOrWhiteSpace(textBoxGenre.Text))
-            {
-                query = query.Where(x => x.Genre == textBoxGenre.Text);
-            }
-            var book = query.ToList();
-            bookBindingSource.DataSource = book;
         }
         private void выходToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -335,37 +349,44 @@ namespace LibraryWinFormsApp
 
         private void buttonCustomerFind_Click(object sender, EventArgs e)
         {
-            var query = _context.Customers.AsQueryable();
-            if (!string.IsNullOrWhiteSpace(textBoxCustomerSecondName.Text))
+            try
             {
-                query = query.Where(x => x.SecondName == textBoxCustomerSecondName.Text);
+                var query = _context.Customers.AsQueryable();
+                if (!string.IsNullOrWhiteSpace(textBoxCustomerSecondName.Text.Trim()))
+                {
+                    query = query.Where(x => x.SecondName == textBoxCustomerSecondName.Text.Trim());
+                }
+                if (!string.IsNullOrWhiteSpace(textBoxCustomerFirstName.Text.Trim()))
+                {
+                    query = query.Where(x => x.FirstName == textBoxCustomerFirstName.Text.Trim());
+                }
+                if (!string.IsNullOrWhiteSpace(textBoxCustomerThirdName.Text.Trim()))
+                {
+                    query = query.Where(x => x.ThirdName == textBoxCustomerThirdName.Text.Trim());
+                }
+                if (!string.IsNullOrWhiteSpace(textBoxCustomerBirthDate.Text.Trim()))
+                {
+                    query = query.Where(x => x.BirthDate == Convert.ToDateTime(textBoxCustomerBirthDate.Text.Trim()));
+                }
+                if (!string.IsNullOrWhiteSpace(textBoxCustomerAddress.Text.Trim()))
+                {
+                    query = query.Where(x => x.Address == textBoxCustomerAddress.Text.Trim());
+                }
+                if (!string.IsNullOrWhiteSpace(textBoxCustomerPhoneNumber.Text.Trim()))
+                {
+                    query = query.Where(x => x.PhoneNumber == textBoxCustomerPhoneNumber.Text.Trim());
+                }
+                if (!string.IsNullOrWhiteSpace(textBoxCustomerEmail.Text.Trim()))
+                {
+                    query = query.Where(x => x.Email == textBoxCustomerEmail.Text.Trim());
+                }
+                var customer = query.ToList();
+                customerBindingSource.DataSource = customer;
             }
-            if (!string.IsNullOrWhiteSpace(textBoxCustomerFirstName.Text))
+            catch (Exception ex)
             {
-                query = query.Where(x => x.FirstName == textBoxCustomerFirstName.Text);
+                MessageBox.Show("Некорректные данные", "Ошибка", MessageBoxButtons.OK);
             }
-            if (!string.IsNullOrWhiteSpace(textBoxCustomerThirdName.Text))
-            {
-                query = query.Where(x => x.ThirdName == textBoxCustomerThirdName.Text);
-            }
-            if (!string.IsNullOrWhiteSpace(textBoxCustomerBirthDate.Text))
-            {
-                query = query.Where(x => x.BirthDate == Convert.ToDateTime(textBoxCustomerBirthDate.Text));
-            }
-            if (!string.IsNullOrWhiteSpace(textBoxCustomerAddress.Text))
-            {
-                query = query.Where(x => x.Address == textBoxCustomerAddress.Text);
-            }
-            if (!string.IsNullOrWhiteSpace(textBoxCustomerPhoneNumber.Text))
-            {
-                query = query.Where(x => x.PhoneNumber == textBoxCustomerPhoneNumber.Text);
-            }
-            if (!string.IsNullOrWhiteSpace(textBoxCustomerEmail.Text))
-            {
-                query = query.Where(x => x.Email == textBoxCustomerEmail.Text);
-            }
-            var customer = query.ToList();
-            customerBindingSource.DataSource = customer;
         }
 
         private void dataGridOperations_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -386,30 +407,37 @@ namespace LibraryWinFormsApp
 
         private void buttonOperationFind_Click(object sender, EventArgs e)
         {
-            var query = _context.BookExchange.Include(p => p.Book).AsQueryable();
-            if (!string.IsNullOrWhiteSpace(textBoxOperationID.Text))
+            try
             {
-                query = query.Where(x => x.Id == Convert.ToInt32(textBoxOperationID.Text));
+                var query = _context.BookExchange.Include(p => p.Book).AsQueryable();
+                if (!string.IsNullOrWhiteSpace(textBoxOperationID.Text.Trim()))
+                {
+                    query = query.Where(x => x.Id == Convert.ToInt32(textBoxOperationID.Text.Trim()));
+                }
+                if (comboBoxOperationName.SelectedItem is not null)
+                {
+                    query = query.Where(x => x.OperationName == comboBoxOperationName.SelectedItem.ToString());
+                }
+                if (!string.IsNullOrWhiteSpace(textBoxOperationBookID.Text.Trim()))
+                {
+                    query = query.Where(x => x.Book.InvNumber == Convert.ToInt32(textBoxOperationBookID.Text.Trim()));
+                }
+                if (!string.IsNullOrWhiteSpace(textBoxOperationStuffID.Text.Trim()))
+                {
+                    query = query.Where(x => x.StuffId == Convert.ToInt32(textBoxOperationStuffID.Text.Trim()));
+                }
+                if (!string.IsNullOrWhiteSpace(textBoxOperationCustomerID.Text.Trim()))
+                {
+                    query = query.Where(x => x.CustomerId == Convert.ToInt32(textBoxOperationCustomerID.Text.Trim()));
+                }
+                query = query.Where(x => x.DateOperation == DateOnly.FromDateTime(dateTimePickerOperationDate.Value));
+                var operation = query.ToList();
+                bookExchangeBindingSource.DataSource = operation;
             }
-            if (comboBoxOperationName.SelectedItem is not null)
+            catch (Exception ex)
             {
-                query = query.Where(x => x.OperationName == comboBoxOperationName.SelectedItem.ToString());
+                MessageBox.Show("Некорректные данные", "Ошибка", MessageBoxButtons.OK);
             }
-            if (!string.IsNullOrWhiteSpace(textBoxOperationBookID.Text))
-            {
-                query = query.Where(x => x.Book.InvNumber == Convert.ToInt32(textBoxOperationBookID.Text));
-            }
-            if (!string.IsNullOrWhiteSpace(textBoxOperationStuffID.Text))
-            {
-                query = query.Where(x => x.StuffId == Convert.ToInt32(textBoxOperationStuffID.Text));
-            }
-            if (!string.IsNullOrWhiteSpace(textBoxOperationCustomerID.Text))
-            {
-                query = query.Where(x => x.CustomerId == Convert.ToInt32(textBoxOperationCustomerID.Text));
-            }
-            query = query.Where(x => x.DateOperation == DateOnly.FromDateTime(dateTimePickerOperationDate.Value));
-            var operation = query.ToList();
-            bookExchangeBindingSource.DataSource = operation;
         }
         private void buttonStatisticBook_Click(object sender, EventArgs e)
         {

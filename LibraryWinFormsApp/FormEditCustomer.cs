@@ -30,21 +30,21 @@ namespace LibraryWinFormsApp
 
         private void buttonConfirmEditCustomer_Click(object sender, EventArgs e)
         {
-            _customer.SecondName = textBoxCustomerSecondName.Text;
-            _customer.FirstName = textBoxCustomerFirstName.Text;
-            _customer.ThirdName = textBoxCustomerThirdName.Text;
+            _customer.SecondName = textBoxCustomerSecondName.Text.Trim();
+            _customer.FirstName = textBoxCustomerFirstName.Text.Trim();
+            _customer.ThirdName = textBoxCustomerThirdName.Text.Trim();
             try
             {
-                _customer.BirthDate = Convert.ToDateTime(textBoxCustomerBirthDate.Text);
+                _customer.BirthDate = Convert.ToDateTime(textBoxCustomerBirthDate.Text.Trim());
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Введите корректную дату рождения");
                 return;
             }
-            _customer.Address = textBoxCustomerAddress.Text;
-            _customer.PhoneNumber = textBoxCustomerPhoneNumber.Text;
-            _customer.Email = textBoxCustomerEmail.Text;
+            _customer.Address = textBoxCustomerAddress.Text.Trim();
+            _customer.PhoneNumber = textBoxCustomerPhoneNumber.Text.Trim();
+            _customer.Email = textBoxCustomerEmail.Text.Trim();
             _context.Customers.Update(_customer);
             _context.SaveChanges();
             DialogResult = DialogResult.OK;

@@ -32,9 +32,9 @@ namespace LibraryWinFormsApp
 
         private void buttonConfirmAddCustomer_Click(object sender, EventArgs e)
         {
-            if (textBoxCustomerSecondName.Text == string.Empty || textBoxCustomerFirstName.Text == string.Empty || textBoxCustomerThirdName.Text == string.Empty ||
-                textBoxCustomerBirthDate.Text == string.Empty || textBoxCustomerAddress.Text == string.Empty || textBoxCustomerPhoneNumber.Text == string.Empty ||
-                textBoxCustomerEmail.Text == string.Empty)
+            if (textBoxCustomerSecondName.Text.Trim() == string.Empty || textBoxCustomerFirstName.Text.Trim() == string.Empty || textBoxCustomerThirdName.Text.Trim() == string.Empty ||
+                textBoxCustomerBirthDate.Text.Trim() == string.Empty || textBoxCustomerAddress.Text.Trim() == string.Empty || textBoxCustomerPhoneNumber.Text.Trim() == string.Empty ||
+                textBoxCustomerEmail.Text.Trim() == string.Empty)
             {
                 MessageBox.Show("Введите все данные");
                 return;
@@ -43,13 +43,13 @@ namespace LibraryWinFormsApp
             {
                 var customer = new Customer
                 {
-                    SecondName = textBoxCustomerSecondName.Text,
-                    FirstName = textBoxCustomerFirstName.Text,
-                    ThirdName = textBoxCustomerThirdName.Text,
-                    BirthDate = Convert.ToDateTime(textBoxCustomerBirthDate.Text),
-                    Address = textBoxCustomerAddress.Text,
-                    PhoneNumber = textBoxCustomerPhoneNumber.Text,
-                    Email = textBoxCustomerEmail.Text
+                    SecondName = textBoxCustomerSecondName.Text.Trim(),
+                    FirstName = textBoxCustomerFirstName.Text.Trim(),
+                    ThirdName = textBoxCustomerThirdName.Text.Trim(),
+                    BirthDate = Convert.ToDateTime(textBoxCustomerBirthDate.Text.Trim()),
+                    Address = textBoxCustomerAddress.Text.Trim(),
+                    PhoneNumber = textBoxCustomerPhoneNumber.Text.Trim(),
+                    Email = textBoxCustomerEmail.Text.Trim()
                 };
                 _context.Customers.Add(customer);
                 _context.SaveChanges();

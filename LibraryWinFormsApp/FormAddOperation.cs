@@ -39,15 +39,15 @@ namespace LibraryWinFormsApp
         }
         private void buttonConfirmAddOperation_Click(object sender, EventArgs e)
         {
-            if (comboBoxOperationName.SelectedItem == null || textBoxOperationBookID.Text == "" || textBoxOperationStuffID.Text == ""
-                || textBoxOperationCustomerID.Text == "")
+            if (comboBoxOperationName.SelectedItem == null || textBoxOperationBookID.Text.Trim() == "" || textBoxOperationStuffID.Text.Trim() == ""
+                || textBoxOperationCustomerID.Text.Trim() == "")
             {
                 MessageBox.Show("Введите все данные");
                 return;
             }
-            var bookId = _context.Books.FirstOrDefault(x => x.InvNumber == ToIntOrNull(textBoxOperationBookID.Text))?.Id;
-            var stuffId = _context.Stuff.FirstOrDefault(x => x.Id == ToIntOrNull(textBoxOperationStuffID.Text))?.Id;
-            var customerId = _context.Customers.FirstOrDefault(x => x.Id == ToIntOrNull(textBoxOperationCustomerID.Text))?.Id;
+            var bookId = _context.Books.FirstOrDefault(x => x.InvNumber == ToIntOrNull(textBoxOperationBookID.Text.Trim()))?.Id;
+            var stuffId = _context.Stuff.FirstOrDefault(x => x.Id == ToIntOrNull(textBoxOperationStuffID.Text.Trim()))?.Id;
+            var customerId = _context.Customers.FirstOrDefault(x => x.Id == ToIntOrNull(textBoxOperationCustomerID.Text.Trim()))?.Id;
             List<string> errors = new List<string>();
             if (bookId == null)
             {
