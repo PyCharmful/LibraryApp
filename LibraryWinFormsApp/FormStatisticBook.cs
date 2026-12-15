@@ -10,7 +10,7 @@ public partial class FormStatisticBook : Form
     public FormStatisticBook(LibraryContext context)
     {
         InitializeComponent();
-        _context = context;
+        _context =  context;
     }
 
     private void FormStatisticBook_Load(object sender, EventArgs e)

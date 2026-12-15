@@ -59,18 +59,18 @@ namespace LibraryWinFormsApp
         {
             try
             {
-                var query = _context.Stuff.AsQueryable();
+                var query = _context.Stuff.AsEnumerable();
                 if (!string.IsNullOrWhiteSpace(textBoxStuffSecondName.Text.Trim()))
                 {
-                    query = query.Where(x => x.SecondName == textBoxStuffSecondName.Text.Trim());
+                    query = query.Where(x => x.SecondName.ToLower().Contains(textBoxStuffSecondName.Text.ToLower().Trim()));
                 }
                 if (!string.IsNullOrWhiteSpace(textBoxStuffFirstName.Text.Trim()))
                 {
-                    query = query.Where(x => x.FirstName == textBoxStuffSecondName.Text.Trim());
+                    query = query.Where(x => x.FirstName.ToLower().Contains(textBoxStuffSecondName.Text.ToLower().Trim()));
                 }
                 if (!string.IsNullOrWhiteSpace(textBoxStuffThirdName.Text.Trim()))
                 {
-                    query = query.Where(x => x.ThirdName == textBoxStuffThirdName.Text.Trim());
+                    query = query.Where(x => x.ThirdName.ToLower().Contains(textBoxStuffThirdName.Text.ToLower().Trim()));
                 }
                 if (!string.IsNullOrWhiteSpace(textBoxStuffBirthDate.Text.Trim()))
                 {
@@ -78,7 +78,7 @@ namespace LibraryWinFormsApp
                 }
                 if (!string.IsNullOrWhiteSpace(textBoxStuffJobRole.Text.Trim()))
                 {
-                    query = query.Where(x => x.JobRole == textBoxStuffJobRole.Text.Trim());
+                    query = query.Where(x => x.JobRole.ToLower().Contains(textBoxStuffJobRole.Text.ToLower().Trim()));
                 }
                 if (!string.IsNullOrWhiteSpace(textBoxStuffPhoneNumber.Text.Trim()))
                 {
@@ -195,30 +195,30 @@ namespace LibraryWinFormsApp
         {
             try
             {
-                var query = _context.Books.AsQueryable();
+                var query = _context.Books.AsEnumerable();
                 if (!string.IsNullOrWhiteSpace(textBoxBookInvNumber.Text.Trim()))
                 {
                     query = query.Where(x => x.InvNumber == Convert.ToInt32(textBoxBookInvNumber.Text.Trim()));
                 }
                 if (!string.IsNullOrWhiteSpace(textBoxBookName.Text.Trim()))
                 {
-                    query = query.Where(x => x.BookName == textBoxBookName.Text.Trim());
+                    query = query.Where(x => x.BookName.ToLower().Trim().Contains(textBoxBookName.Text.ToLower().Trim()));
                 }
                 if (!string.IsNullOrWhiteSpace(textBoxBookAuthor.Text.Trim()))
                 {
-                    query = query.Where(x => x.BookAuthor == textBoxBookAuthor.Text.Trim());
+                    query = query.Where(x => x.BookAuthor.ToLower().Trim().Contains(textBoxBookAuthor.Text.ToLower().Trim()));
                 }
                 if (!string.IsNullOrWhiteSpace(textBoxBookPublisher.Text.Trim()))
                 {
-                    query = query.Where(x => x.BookPublisher == textBoxBookPublisher.Text.Trim());
+                    query = query.Where(x => x.BookPublisher.ToLower().Trim().Contains(textBoxBookPublisher.Text.ToLower().Trim()));
                 }
                 if (!string.IsNullOrWhiteSpace(textBoxPublicationYear.Text.Trim()))
                 {
-                    query = query.Where(x => x.PublicationYear == textBoxPublicationYear.Text.Trim());
+                    query = query.Where(x => x.PublicationYear.ToLower().Trim().Contains(textBoxPublicationYear.Text.ToLower().Trim()));
                 }
                 if (!string.IsNullOrWhiteSpace(textBoxGenre.Text.Trim()))
                 {
-                    query = query.Where(x => x.Genre == textBoxGenre.Text.Trim());
+                    query = query.Where(x => x.Genre.ToLower().Trim().Contains(textBoxGenre.Text.ToLower().Trim()));
                 }
                 var book = query.ToList();
                 bookBindingSource.DataSource = book;
@@ -351,26 +351,26 @@ namespace LibraryWinFormsApp
         {
             try
             {
-                var query = _context.Customers.AsQueryable();
+                var query = _context.Customers.AsEnumerable();
                 if (!string.IsNullOrWhiteSpace(textBoxCustomerSecondName.Text.Trim()))
                 {
-                    query = query.Where(x => x.SecondName == textBoxCustomerSecondName.Text.Trim());
+                    query = query.Where(x => x.SecondName.ToLower().Contains(textBoxCustomerSecondName.Text.ToLower().Trim()));
                 }
                 if (!string.IsNullOrWhiteSpace(textBoxCustomerFirstName.Text.Trim()))
                 {
-                    query = query.Where(x => x.FirstName == textBoxCustomerFirstName.Text.Trim());
+                    query = query.Where(x => x.FirstName.ToLower().Contains(textBoxCustomerFirstName.Text.ToLower().Trim()));
                 }
                 if (!string.IsNullOrWhiteSpace(textBoxCustomerThirdName.Text.Trim()))
                 {
-                    query = query.Where(x => x.ThirdName == textBoxCustomerThirdName.Text.Trim());
+                    query = query.Where(x => x.ThirdName.ToLower().Contains(textBoxCustomerThirdName.Text.ToLower().Trim()));
                 }
                 if (!string.IsNullOrWhiteSpace(textBoxCustomerBirthDate.Text.Trim()))
                 {
-                    query = query.Where(x => x.BirthDate == Convert.ToDateTime(textBoxCustomerBirthDate.Text.Trim()));
+                    query = query.Where(x => x.BirthDate == Convert.ToDateTime(textBoxCustomerBirthDate.Text.ToLower().Trim()));
                 }
                 if (!string.IsNullOrWhiteSpace(textBoxCustomerAddress.Text.Trim()))
                 {
-                    query = query.Where(x => x.Address == textBoxCustomerAddress.Text.Trim());
+                    query = query.Where(x => x.Address.ToLower().Contains(textBoxCustomerAddress.Text.ToLower().Trim()));
                 }
                 if (!string.IsNullOrWhiteSpace(textBoxCustomerPhoneNumber.Text.Trim()))
                 {
