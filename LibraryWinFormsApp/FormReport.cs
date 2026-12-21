@@ -16,9 +16,9 @@ public partial class FormReport : Form
         _context = context;
         //bookExchangeBindingSource.DataSource = _context.BookExchange.ToList();
         // Убираем дубликаты из списка
-        comboBoxCustomerFilter.DataSource = _context.BookExchange.Select(x => x.CustomerId).Distinct().ToList();
-        comboBoxStuffFilter.DataSource = _context.BookExchange.Select(x => x.StuffId).Distinct().ToList();
-        comboBoxBookFilter.DataSource = _context.BookExchange.Select(x => x.BookId).Distinct().ToList();
+        comboBoxCustomerFilter.DataSource = _context.Customers.Select(x => x.SecondName).Distinct().ToList();
+        comboBoxStuffFilter.DataSource = _context.Stuff.Select(x => x.SecondName).Distinct().ToList();
+        comboBoxBookFilter.DataSource = _context.Books.Select(x => x.BookName).Distinct().ToList();
         comboBoxOperationFilter.DataSource = _context.BookExchange.Select(x => x.OperationName).Distinct().ToList();
         comboBoxDateFilter.DataSource = _context.BookExchange.Select(x => x.DateOperation).Distinct().ToList();
 
@@ -106,15 +106,21 @@ public partial class FormReport : Form
                     .AsNoTracking();
                 if (comboBoxCustomerFilter.SelectedIndex != -1)
                 {
-                    query = query.Where(x => x.CustomerId == (int)comboBoxCustomerFilter.SelectedValue);
+                    var matchedCustomerId = _context.Customers
+                        .FirstOrDefault(x => x.SecondName == comboBoxCustomerFilter.SelectedItem.ToString())?.Id;
+                    query = query.Where(x => x.CustomerId == (int)matchedCustomerId);
                 }
                 if (comboBoxStuffFilter.SelectedIndex != -1) 
                 {
-                    query = query.Where(x => x.StuffId == (int)comboBoxStuffFilter.SelectedValue);
+                    var matchedStuffId = _context.Stuff
+                        .FirstOrDefault(x => x.SecondName == comboBoxStuffFilter.SelectedItem.ToString())?.Id;
+                    query = query.Where(x => x.StuffId == (int)matchedStuffId);
                 }
                 if (comboBoxBookFilter.SelectedIndex != -1)
                 {
-                    query = query.Where(x => x.BookId == (int)comboBoxBookFilter.SelectedValue);
+                    var matchedBookId = _context.Books
+                        .FirstOrDefault(x => x.BookName == comboBoxBookFilter.SelectedItem.ToString())?.Id;
+                    query = query.Where(x => x.BookId == (int)matchedBookId);
                 }
                 if (comboBoxOperationFilter.SelectedIndex != -1)
                 {
