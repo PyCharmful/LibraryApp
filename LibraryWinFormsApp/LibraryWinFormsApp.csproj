@@ -43,7 +43,40 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <Compile Update="FormStatisticBook.cs">
+    <Compile Update="Forms\FormStatisticBook.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FormReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FormLibrary.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FormEditStuff.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FormEditOperation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FormEditCustomer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FormEditBook.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FormAddStuff.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FormAddOperation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FormAddCustomer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FormAddBook.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FormAbout.cs">
       <SubType>Form</SubType>
     </Compile>
   </ItemGroup>
